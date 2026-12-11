@@ -9,10 +9,10 @@ import resultsImg from "@/assets/projects/results.jpg";
 import focusImg from "@/assets/projects/focus.jpg";
 
 export const profile = {
-  name: "Thiru",
+  name: "Mohanraj M",
   age: 20,
   title: "Developer & Designer",
-  greeting: "Vanakkam, I'm Thiru",
+  greeting: "I am Mohan",
   headline: "I build fast, beautiful things for the web.",
   /** Words in the headline that get the gradient treatment. */
   headlineAccents: ["fast,", "beautiful"],
