@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All personal content (name, bio, links, skills, projects, timeline, stats, testimonials, SEO text) lives in `src/data/portfolio.ts`; components read from it and hold no copy of their own. Why: the owner edits one file.
+- Portfolio sections are components in `src/components/portfolio/`; shared animation helpers (Reveal, Magnetic, TiltCard, Counter, SectionHeading) live in `motion-primitives.tsx`. Why: one place for motion behaviour and reduced-motion handling.
+- Animations use Framer Motion inside the page-level `MotionConfig reducedMotion="user"`; anything on a timer checks `prefers-reduced-motion` itself. Why: the site must respect reduced motion.
+- Colours, gradients and glass effects are tokens/utilities in `src/styles.css` (`glass`, `text-gradient`, `bg-gradient-brand`); dark is the default theme via the `dark` class on `<html>`. Why: both themes stay consistent.
+- Contact messages are validated with `src/lib/contact-schema.ts` and saved by the `submitContact` server function into `contact_submissions` with server credentials; visitors get no direct table access. Why: submissions are private.
